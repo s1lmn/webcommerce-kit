@@ -52,6 +52,45 @@ test('viewer cannot stage imports or write settings', async ({page})=>{
   expect(adminPost.status()).toBe(403);
 });
 
+test('two signed-off feeds: stale price is flagged, not written', async ({page}) => {
+  test.setTimeout(155_000);
+  await login(page);
+  await view(page,'-import');
+  const headers = {'X-WP-Nonce':await page.evaluate(()=>window.wckSettings.nonce)};
+  const endpoint='/wp-json/webcommerce/v1/imports';
+  const preview = async price => {
+    const content = 'sku,name,price,stock,category\nNORD-004,Монитор Эфир 01,'+price+',21,Мониторы\n';
+    const response = await page.request.post(endpoint+'/preview',{headers,data:{format:'csv',content}});
+    expect(response.status()).toBe(201);
+    const {job, sample} = await response.json();
+    expect(job.failed).toBe(0);
+    expect(sample[0].previous.stock).toBe(21);
+    return {id:job.id, oldPrice:Number(sample[0].previous.price)};
+  };
+  const start = async (id, status) => {
+    const response = await page.request.post(endpoint,{headers,data:{command:'start', id}});
+    expect(response.status()).toBe(202);
+    await expect.poll(async () => (await (await page.request.get(endpoint+'/'+id,{headers})).json()).status,
+      {timeout:40_000,intervals:[1200,1800,2300]}).toBe(status);
+  };
+  const earlier = await preview(13777);
+  const newer = await preview(13333);
+  expect(newer.oldPrice).toBe(earlier.oldPrice);
+  await start(newer.id,'done');
+  await start(earlier.id,'partial');
+  await page.goto('/wp-admin/admin.php?page=wck-import&run='+earlier.id);
+  const row=page.locator('.wck tbody tr').filter({hasText:'NORD-004'});
+  await expect(row).toContainText('stale_preview');
+  await expect(row).toContainText(earlier.oldPrice+' → 13777');
+  await shot(page,'06-stale-preview');
+  const [file]=await Promise.all([page.waitForEvent('download'),command(page,'errors').locator('button').click()]);
+  const {readFile} = await import('node:fs/promises');
+  expect(await readFile(await file.path(),'utf8')).toMatch(/NORD-004.*stale_preview/);
+  const reset = await preview(earlier.oldPrice);
+  expect(reset.oldPrice).toBe(13333);
+  await start(reset.id,'done');
+});
+
 test('operator: REST nonce, CSRF guard and malicious field rejected before storage', async ({page})=>{
   await login(page,'nord-operator');
   await view(page,'-import');

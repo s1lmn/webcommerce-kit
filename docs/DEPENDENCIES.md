@@ -12,7 +12,7 @@
 | WP-CLI | 3.0.1 | [MIT](https://github.com/wp-cli/wp-cli/blob/main/LICENSE), отдельный PHAR |
 | Action Scheduler | 4.1.0 (из WooCommerce) | GPL-3.0-or-later по `packages/action-scheduler/license.txt`, отдельная копия не поставляется |
 | PHPUnit / WPCS | 11.5.58 / 3.4.1 | BSD-3-Clause / MIT, только разработка |
-| Playwright | 1.56.1, Chromium 141.0.7390.37 | Apache-2.0 для Playwright, браузер скачивается отдельно |
+| Playwright | 1.56.1, Chromium 141.0.7390.37 (1.0), Chromium 131.0.6778.0 (повторная приёмка 1.1) | Apache-2.0 для Playwright, браузер скачивается отдельно |
 | FFmpeg | 7.1.6 | [Лицензирование по конфигурации сборки](https://ffmpeg.org/legal.html), не включён в продукт |
 
 Релизный ZIP содержит только собственный код плагина и [GPL-3.0-or-later](../LICENSE). Форматы демонстрационных данных, иллюстрации и исходники входят в этот репозиторий. Дистрибутивы WordPress/WooCommerce, переводов, темы, PHP, WP-CLI и MariaDB в архив и Git не включаются. Снимки экранов показывают интерфейс соответствующих платформ с тестовыми данными.

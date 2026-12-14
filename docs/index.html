@@ -125,6 +125,16 @@
         <figure><a href="screenshots/05-health.png"><img src="screenshots/05-health.png" alt="Диагностика WordPress, состояния очереди и больших изображений" loading="lazy"></a><figcaption>Проверка размера изображений. После подтверждения меняется только вывод карточки, оригинал сохраняется.</figcaption></figure>
       </div>
     </section>
+    <section>
+      <h2>Что будет, если прайс успел устареть?</h2>
+      <div class="shelf">
+        <figure><a href="screenshots/06-stale-preview.png"><img src="screenshots/06-stale-preview.png" alt="В админке строка старого прайса отклонена по причине stale_preview" loading="lazy"></a><figcaption>Два прайса для одной карточки. Версия 1.1.</figcaption></figure>
+        <div>
+          <p>Менеджер проверил старую цену 13 777 ₽, но раньше применил новый прайс на 13 333 ₽. При обработке старого файла плагин снова прочитал карточку, пропустил строку и сохранил причину в CSV.</p>
+          <p class="note">Остальные позиции идут дальше. Это сверка перед записью, а не блокировка сторонних изменений. <a href="TEST_REPORT.md">Как проверяли</a>.</p>
+        </div>
+      </div>
+    </section>
     <section id="results">
       <h2>Восстановление магазина</h2>
       <p>Локальный перенос через WP-CLI на другую MariaDB с заменой адресов, включая сериализованные значения.</p>
@@ -145,6 +155,6 @@
       </details>
     </section>
   </main>
-  <footer><span>WebCommerce Kit 1.0.0</span><a href="../ARCHITECTURE.md">Архитектура</a><a href="../README.md">Документация</a><a href="../LICENSE">GPL-3.0-or-later</a></footer>
+  <footer><span>WebCommerce Kit 1.1.0</span><a href="../ARCHITECTURE.md">Архитектура</a><a href="../README.md">Документация</a><a href="../LICENSE">GPL-3.0-or-later</a></footer>
 </body>
 </html>

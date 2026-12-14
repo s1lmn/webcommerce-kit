@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: WebCommerce Kit
-  version: 1.0.0
+  version: 1.1.0
   description: >
     Single WooCommerce store. WordPress session cookie (name varies by site)
     and wp_create_nonce('wp_rest') for browser requests. Signed webhook delivery
@@ -72,6 +72,12 @@ paths:
                         sku: {type: string}
                         status: {type: string}
                         reason: {type: string}
+                        previous:
+                          description: Catalog price and stock at preview; empty for new SKUs and variable parents.
+                          type: [object, array]
+                          properties:
+                            price: {type: string}
+                            stock: {type: [integer, number, 'null']}
                         payload:
                           description: Validated product or empty list for invalid data.
                           type: [object, array]

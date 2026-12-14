@@ -1,8 +1,12 @@
-# WebCommerce Kit · WordPress engineering sample
+# WebCommerce Kit · B2B catalog and quotes on WooCommerce
 
-A self-contained WordPress plugin for an office supplier. Preview and resume catalog updates, export selected SKUs, apply contract pricing on the server, request a quote, and inspect problematic images before changing how thumbnails are rendered.
+**A store manager previews a supplier feed. A stock change lands before the import runs.** The plugin checks each row again at processing time, skips stale entries and exports their reasons. Unaffected SKUs continue. This is an optimistic guard, not a transaction across third-party writers.
 
-[Plugin ZIP](dist/webcommerce-kit.zip) · [71-second demo](docs/demo.mp4) · [Measured results](docs/TEST_REPORT.md) · [OpenAPI](openapi.yaml) · [Russian README](README.md)
+[Download the plugin ZIP](https://github.com/s1lmn/webcommerce-kit/raw/refs/heads/main/dist/webcommerce-kit.zip) · [71-second demo](https://github.com/s1lmn/webcommerce-kit/raw/refs/heads/main/docs/demo.mp4) · [Stale price caught](docs/screenshots/06-stale-preview.png) · [Measured results](docs/TEST_REPORT.md) · [OpenAPI](openapi.yaml) · [Russian README](README.md)
+
+Start at 00:25 in the demo: a buyer requests three monitors at a contract rate of ₽10,400 each. The server verifies the subtotal of ₽31,200 and deduplicates the request. This is a quote, not revenue. The new [two-feed browser test](tests/e2e/admin.spec.mjs) and [stock-change integration test](tests/integration/acceptance.php) cover the race separately. [Two local sites](docs/restore.json) also demonstrate a restore with matching counts and media hashes.
+
+For a similar shop, the smallest useful pilot is a redacted feed sample and one contract-pricing rule on a staging copy. Verify a changed SKU, a stale row, a repeat quote and a restore before adapting the store's actual theme, ERP or shipping rules.
 
 **Install:** activate WooCommerce on a test WordPress site, upload the ZIP under Plugins → Add New → Upload Plugin, and activate. The ZIP contains the plugin and license only. Admin copy follows the current WordPress locale (Russian or English).
 

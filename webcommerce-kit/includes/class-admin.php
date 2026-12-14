@@ -433,15 +433,23 @@ final class Admin {
 			}
 			echo '</div>';
 			if ( $run['failed'] ) {
-				echo '<p>' . esc_html( text( 'Строки с ошибкой будут пропущены.', 'Invalid rows will be skipped.' ) ) . '</p>';
+				echo '<p>' . esc_html( text( 'Строки с ошибками пропускаются. Для stale_preview или fresh_preview_required сверьте остаток и цену, обновите файл и создайте новый предпросмотр.', 'Rows with errors are skipped. For stale_preview or fresh_preview_required, reconcile stock and price, update the file and preview again.' ) ) . '</p>';
 			}
+			$delta  = static function ( $item, $field ) {
+				if ( 'variable' === ( $item['payload']['type'] ?? '' ) ) {
+					return text( 'По вариантам', 'By variant' );
+				}
+				$old = $item['previous'][ $field ] ?? null;
+				$new = $item['payload'][ $field ] ?? '·';
+				return null !== $old && (string) $old !== (string) $new ? $old . ' → ' . $new : $new;
+			};
 			$sample = array_map(
 				static fn( $item ) => array(
 					$item['line_no'],
 					$item['sku'],
 					$item['payload']['name'] ?? '·',
-					$item['payload']['price'] ?? '·',
-					$item['payload']['stock'] ?? '·',
+					$delta( $item, 'price' ),
+					$delta( $item, 'stock' ),
 					$item['reason'] ? $item['reason'] : self::label( $item['status'] ),
 				),
 				Catalog::rows( $id )

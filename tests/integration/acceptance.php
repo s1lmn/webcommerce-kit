@@ -53,6 +53,21 @@ $verify( 20 === count( array_diff_assoc( $after, $before ) ) && 300 === (int) $a
 $verify( 'done' === WCK\Catalog::control( $change, 'start' )['status'], 'duplicate start is inert' );
 $go( WCK\Catalog::stage( $fixture( 'update-20.csv' ), 'csv' ) );
 $verify( $after === $price_snapshot() && array( 200, 30 ) === $counts(), 'repeat price feed idempotent' );
+// Commit a price edit and a sale-like stock decrement AFTER preview, before the batch.
+$slice = implode( "\n", array_slice( explode( "\n", trim( $fixture( 'update-20.csv' ) ) ), 0, 4 ) ) . "\n";
+$stale = WCK\Catalog::stage( $slice, 'csv' );
+$sample_rows = WCK\Catalog::rows( $stale );
+$verify( '13210' === (string) $sample_rows[0]['previous']['price'] && 21 === $sample_rows[0]['previous']['stock'] && ! isset( $sample_rows[0]['payload']['_basis'] ), 'preview surfaces source price and stock, not internal digests' );
+$changed = wc_get_product( wc_get_product_id_by_sku( 'NORD-004' ) );
+$changed->set_regular_price( '13333' );
+$changed->save();
+$sold = wc_get_product( wc_get_product_id_by_sku( 'NORD-005' ) );
+wc_update_product_stock( $sold, 1, 'decrease' );
+$stale_result = $go( $stale );
+$verify( 'partial' === $stale_result['status'] && 2 === $stale_result['failed'] && 1 === $stale_result['done'], 'two stale rows skipped, unrelated SKU completed' );
+$verify( array( 'stale_preview', 'stale_preview' ) === array_column( WCK\Catalog::rows( $stale, true ), 'reason' ), 'error CSV retains both stale preview reasons' );
+$verify( 13333 === (int) wc_get_product( $changed->get_id() )->get_regular_price( 'edit' ) && 21 === wc_get_product( $sold->get_id() )->get_stock_quantity( 'edit' ), 'new price and intervening stock decrement preserved' );
+$verify( 3 === $go( WCK\Catalog::stage( $slice, 'csv' ) )['done'] && $after === $price_snapshot() && 22 === wc_get_product( $sold->get_id() )->get_stock_quantity( 'edit' ), 'freshly reviewed fixture reapplies all three SKUs' );
 $invalid = WCK\Catalog::stage( $fixture( 'invalid.csv' ), 'csv' );
 $bad = $go( $invalid );
 $errors = WCK\Catalog::rows( $invalid, true );

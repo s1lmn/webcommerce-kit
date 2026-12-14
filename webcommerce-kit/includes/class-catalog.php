@@ -21,8 +21,11 @@ final class Catalog {
 			}
 			if ( $item['reason'] ) {
 				++$invalid;
-			} elseif ( 'variable' === $product['type'] ) {
-				$parents[ strtolower( $product['sku'] ) ] = true;
+			} else {
+				$item['product']['_basis'] = self::snapshot( $product['sku'] );
+				if ( 'variable' === $product['type'] ) {
+					$parents[ strtolower( $product['sku'] ) ] = true;
+				}
 			}
 		}
 		unset( $item );
@@ -81,6 +84,37 @@ final class Catalog {
 			$wpdb->query( 'ROLLBACK' );
 			throw $error;
 		}
+	}
+
+	/** Capture raw store values, not the current customer's contract discount. */
+	private static function snapshot( string $sku ): array {
+		$id      = wc_get_product_id_by_sku( $sku );
+		$product = $id ? wc_get_product( $id ) : false;
+		if ( ! $product ) {
+			return array( 'version' => 'absent' );
+		}
+		$base = array(
+			$id,
+			$product->get_type(),
+			$product->get_status( 'edit' ),
+			$product->get_name( 'edit' ),
+			$product->get_category_ids( 'edit' ),
+			$product->get_parent_id( 'edit' ),
+		);
+		$view = array();
+		// Parent price and stock derive from variations; this importer never sets them.
+		if ( ! $product->is_type( 'variable' ) ) {
+			$view['price'] = $product->get_regular_price( 'edit' );
+			$view['stock'] = $product->get_stock_quantity( 'edit' );
+			$base[]        = $product->get_manage_stock( 'edit' );
+			$base[]        = $product->get_stock_status( 'edit' );
+			$base[]        = $product->get_sale_price( 'edit' );
+		}
+		if ( $product->is_type( 'variation' ) ) {
+			$base[] = $product->get_attributes( 'edit' );
+		}
+		$view['version'] = hash( 'sha256', wp_json_encode( array( $base, $view ) ) );
+		return $view;
 	}
 
 	private static function conflict( array $item, array $parents = array() ): string {
@@ -143,6 +177,10 @@ final class Catalog {
 		);
 		foreach ( $items as &$item ) {
 			$item['payload'] = json_decode( $item['payload'], true );
+			if ( isset( $item['payload']['_basis'] ) ) {
+				$item['previous'] = array_intersect_key( $item['payload']['_basis'], array_flip( array( 'price', 'stock' ) ) );
+				unset( $item['payload']['_basis'] );
+			}
 		}
 		return $items;
 	}
@@ -248,6 +286,15 @@ final class Catalog {
 				$product = json_decode( $row['payload'], true );
 				$reason  = self::conflict( $product );
 				if ( '' === $reason ) {
+					// Never silently approve a queued job from before the snapshot feature.
+					if ( ! isset( $product['_basis']['version'] ) ) {
+						$reason = 'fresh_preview_required';
+					} elseif ( self::snapshot( $product['sku'] )['version'] !== $product['_basis']['version'] ) {
+						$reason = 'stale_preview';
+					}
+				}
+				if ( '' === $reason ) {
+					unset( $product['_basis'] );
 					self::upsert( $product, $id );
 				}
 				$wpdb->update(
