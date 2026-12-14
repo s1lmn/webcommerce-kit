@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<yml_catalog>
+  <shop>
+    <categories>
+      <category id="1">Мониторы</category>
+      <category id="2">Свет</category>
+      <category id="3">Кресла</category>
+    </categories>
+    <offers>
+      <offer id="NORD-001">
+        <name>Монитор Полюс 01</name>
+        <price>12800</price>
+        <count>18</count>
+        <categoryId>1</categoryId>
+      </offer>
+      <offer id="NORD-002">
+        <name>Лампа Лучи 01</name>
+        <price>5100</price>
+        <count>19</count>
+        <categoryId>2</categoryId>
+      </offer>
+      <offer id="NORD-003">
+        <name>Кресло Линия 01</name>
+        <price>18200</price>
+        <count>20</count>
+        <categoryId>3</categoryId>
+      </offer>
+    </offers>
+  </shop>
+</yml_catalog>

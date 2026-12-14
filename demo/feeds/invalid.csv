@@ -1,0 +1,5 @@
+sku,name,price,stock,category,type,parent,option
+,Без артикула,500,4,Кресла,simple,,
+NORD-191-X,Другая модификация,600,3,Кресла,variation,NORD-191,Графит
+NORD-192-X,Нет родителя,600,3,Кресла,variation,NORD-999,Графит
+NORD-000,Отрицательная цена,-50,3,Кресла,simple,,

@@ -1,0 +1,82 @@
+name: webcommerce-kit-demo
+
+x-db: &db
+  image: mariadb:11.8.9@sha256:e1d5495f445654134f226f55a41ce0da227116f6f27f283101f405c794d841fc
+  healthcheck:
+    test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+    interval: 3s
+    timeout: 4s
+    retries: 40
+
+x-site: &site
+  build: .
+  image: webcommerce-kit-lab:1.0.0
+  init: true
+  healthcheck:
+    test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/wp-includes/css/dashicons.min.css"]
+    interval: 5s
+    timeout: 5s
+    retries: 60
+    start_period: 90s
+
+services:
+  db:
+    <<: *db
+    environment:
+      MARIADB_DATABASE: wck_a
+      MARIADB_USER: wck_a
+      MARIADB_PASSWORD: ${DB_PASSWORD_A:?use scripts/demo.sh}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_A:?use scripts/demo.sh}
+    volumes: [db-a:/var/lib/mysql]
+    networks: [source]
+  mirror-db:
+    <<: *db
+    environment:
+      MARIADB_DATABASE: wck_b
+      MARIADB_USER: wck_b
+      MARIADB_PASSWORD: ${DB_PASSWORD_B:?use scripts/demo.sh}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_B:?use scripts/demo.sh}
+    volumes: [db-b:/var/lib/mysql]
+    networks: [mirror]
+  shop:
+    <<: *site
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DB_HOST: db
+      DB_USER: wck_a
+      DB_NAME: wck_a
+      DB_PASSWORD: ${DB_PASSWORD_A}
+      DEMO_USER: wck-admin
+      DEMO_PASS: ${DEMO_PASS:?use scripts/demo.sh}
+      DEMO_CUSTOMER_PASS: ${DEMO_CUSTOMER_PASS:?use scripts/demo.sh}
+      WCK_URL: http://127.0.0.1:8505
+    ports: ["127.0.0.1:8505:8080"]
+    volumes: [site-a:/var/www/site, snapshots:/var/www/backups]
+    networks: [source]
+  mirror:
+    <<: *site
+    depends_on:
+      mirror-db: {condition: service_healthy}
+    environment:
+      DB_HOST: mirror-db
+      DB_USER: wck_b
+      DB_NAME: wck_b
+      DB_PASSWORD: ${DB_PASSWORD_B}
+      DEMO_USER: wck-admin
+      DEMO_PASS: ${DEMO_PASS}
+      WCK_URL: http://127.0.0.1:8506
+      SOURCE_URL: http://127.0.0.1:8505
+      MIRROR_URL: http://127.0.0.1:8506
+    ports: ["127.0.0.1:8506:8080"]
+    volumes: [site-b:/var/www/site, snapshots:/var/www/backups:ro]
+    networks: [mirror]
+networks:
+  source: {}
+  mirror: {}
+volumes:
+  db-a: {}
+  db-b: {}
+  site-a: {}
+  site-b: {}
+  snapshots: {}

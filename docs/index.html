@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WebCommerce Kit · Плагин для оптового магазина</title>
+  <meta name="description" content="Установка, импорт каталога, цены по договору и восстановление магазина WooCommerce. Запись демонстрации и проверяемые результаты на вымышленных данных.">
+  <style>
+    :root{--blue:#173d8c;--ink:#192d4a;--rust:#a53c17;--line:#ccd2df;--warm:#fff4de}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:#fff;font:17px/1.52 Arial,"Liberation Sans",sans-serif}
+    main,nav,footer{margin:auto;width:min(1136px,calc(100% - 64px))}
+    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+    a:hover{color:var(--rust)}
+    :focus-visible{outline:3px solid #d87120;outline-offset:4px}
+    header{background:var(--blue);color:white}
+    nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;padding:17px 0;font-size:16px}
+    nav strong{font-size:21px;letter-spacing:-.5px;margin-right:auto}
+    nav a{color:#fff}nav a:hover{color:#ffcf93}
+    h1,h2,h3,figure,p{margin:0}
+    h1,h2,h3{line-height:1.14}
+    h1{font-size:clamp(30px,4.3vw,52px);letter-spacing:-1.5px;max-width:24ch}
+    h2{font-size:clamp(25px,3.5vw,34px);letter-spacing:-.75px;margin-bottom:18px}
+    h3{font-size:21px}
+    .lead{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:42px;padding:36px 0 30px}
+    .lead p{font-size:18px}
+    .overline{display:block;margin:0 0 10px;font-size:14px;font-weight:700;color:var(--rust)}
+    .action{display:inline-block;padding:10px 18px;border-radius:2px;margin-top:16px;background:var(--rust);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+    .action:hover{background:var(--blue);color:#fff}
+    .media{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(230px,1fr);gap:34px;align-items:start}
+    img,video{display:block;width:100%;height:auto;border:1px solid var(--line)}
+    figcaption,.note{font-size:14px;color:#546173;margin:8px 0 0}
+    aside{border-top:3px solid #b94c26;padding-top:15px}
+    aside p{font-size:16px}
+    ol{list-style:none;padding:0;margin:16px 0}
+    li{padding:12px 0;border-top:1px solid var(--line)}
+    time{display:block;color:var(--rust);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+    section{margin:46px 0 0;padding:28px 0 0;border-top:1px solid var(--line)}
+    .evidence{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,280px);gap:44px;align-items:start}
+    .evidence p{margin:10px 0 20px;max-width:720px}
+    .evidence figure+figure{margin-top:30px}
+    .shelf{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .shelf figure{min-width:0}
+    table{width:100%;border-collapse:collapse;table-layout:fixed;margin:22px 0;font-variant-numeric:tabular-nums}
+    th,td{padding:12px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}
+    th:first-child{text-align:left;width:45%}
+    thead th{background:var(--warm)}
+    details{margin:25px 0 0}summary{cursor:pointer;font-weight:bold}details p{max-width:78ch;padding:12px 0}
+    footer{border-top:1px solid var(--line);margin-top:34px;padding-bottom:36px}
+    footer span{margin-right:auto}
+    @media(max-width:800px){
+      main,nav,footer{width:calc(100% - 36px)}
+      nav{gap:12px 17px;font-size:15px}
+      nav strong{flex-basis:100%}
+      .lead,.media,.evidence,.shelf{grid-template-columns:100%;gap:18px}
+      .lead{padding:24px 0}.lead p{font-size:16px}
+      .evidence>figure{width:min(100%,340px);margin:auto}
+      section{margin-top:30px}
+      li{font-size:16px}
+      th,td{padding:9px 5px;font-size:14px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="О проекте">
+      <strong>WebCommerce Kit</strong>
+      <a href="#shop">Магазин</a>
+      <a href="#results">Проверки</a>
+      <a href="https://github.com/s1lmn/webcommerce-kit">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <div class="lead">
+      <div>
+        <span class="overline">WordPress / WooCommerce / PHP</span>
+        <h1>Как обновить прайс и сохранить договорные цены</h1>
+      </div>
+      <div>
+        <p>В «Бюро Север» поступил новый прайс на 20 товаров. Менеджер видит, что изменится, до запуска импорта. Покупатель заказывает по условиям своего договора прямо в магазине.</p>
+        <a class="action" href="../dist/webcommerce-kit.zip" download>Скачать плагин · ZIP</a>
+      </div>
+    </div>
+    <div class="media">
+      <figure>
+        <video controls playsinline preload="metadata" poster="screenshots/02-overview.png" width="1152" height="894" aria-label="Запись работы с плагином, 71 секунда, без звука">
+          <source src="demo.mp4" type='video/mp4; codecs="avc1.640020"'>
+          <source src="demo.webm" type='video/webm; codecs="vp9"'>
+          <a href="demo.mp4">Скачать запись</a>
+        </video>
+        <figcaption>Запись локального магазина. Данные и название компании вымышлены, оплата отключена. <a href="../DEMO.md">Сценарий и текстовая версия</a>.</figcaption>
+      </figure>
+      <aside>
+        <h3>За 71 секунду</h3>
+        <ol>
+          <li><time datetime="PT0S">00:00</time>Установка ZIP через WordPress</li>
+          <li><time datetime="PT6S">00:06</time>Импорт и фоновые пакеты</li>
+          <li><time datetime="PT25S">00:25</time>Три монитора по 10 400 ₽ и запрос коммерческого предложения</li>
+          <li><time datetime="PT46S">00:46</time>Миниатюра вместо тяжёлого оригинала</li>
+          <li><time datetime="PT61S">01:01</time>Восстановление на втором стенде</li>
+        </ol>
+        <p><a href="../RUNBOOK.md">Запустить локально</a> · <a href="../openapi.yaml">OpenAPI</a></p>
+      </aside>
+    </div>
+    <section id="shop">
+      <div class="evidence">
+        <div>
+          <h2>Один каталог, три цены</h2>
+          <p>Монитор NORD-001 стоит 12 800 ₽ в розницу. Студия получает скидку 10% от двух штук, а офис закупает от трёх по фиксированной цене 10 400 ₽. Сервер заново проверяет цену и количество при запросе КП.</p>
+          <figure>
+            <a href="screenshots/01-store.png"><img src="screenshots/01-store.png" alt="Витрина с поиском по артикулу, остатками и формой быстрого заказа" loading="lazy"></a>
+            <figcaption>Розничный каталог. Иллюстрации товаров создаются локально при установке демомагазина.</figcaption>
+          </figure>
+        </div>
+        <figure>
+          <a href="screenshots/04-contract.png"><img src="screenshots/04-contract.png" alt="Мобильная карточка монитора: договор Office, от трёх штук" loading="lazy"></a>
+          <figcaption>Под аккаунтом Office на ширине 375 px.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>Проверить до применения</h2>
+      <div class="shelf">
+        <figure><a href="screenshots/03-preview.png"><img src="screenshots/03-preview.png" alt="Предпросмотр прайса из 20 строк в админке" loading="lazy"></a><figcaption>Ошибочные записи получают код причины. Повторная загрузка не создаёт вторую карточку с тем же SKU.</figcaption></figure>
+        <figure><a href="screenshots/05-health.png"><img src="screenshots/05-health.png" alt="Диагностика WordPress, состояния очереди и больших изображений" loading="lazy"></a><figcaption>Проверка размера изображений. После подтверждения меняется только вывод карточки, оригинал сохраняется.</figcaption></figure>
+      </div>
+    </section>
+    <section id="results">
+      <h2>Восстановление магазина</h2>
+      <p>Локальный перенос через WP-CLI на другую MariaDB с заменой адресов, включая сериализованные значения.</p>
+      <table aria-label="Сверка двух магазинов">
+        <thead><tr><th scope="col">Объекты</th><th scope="col">Источник</th><th scope="col">Копия</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Товары</th><td>200</td><td>200</td></tr>
+          <tr><th scope="row">Вариации</th><td>30</td><td>30</td></tr>
+          <tr><th scope="row">Заказы и запросы</th><td>2</td><td>2</td></tr>
+          <tr><th scope="row">Медиафайлы</th><td>4</td><td>4</td></tr>
+        </tbody>
+      </table>
+      <p>Хеши медиа совпали. В проверенной выборке ссылок на старый адрес не осталось. Один тестовый заказ и один запрос КП не являются оплаченными продажами.</p>
+      <p class="note"><a href="restore.json">Сверка в JSON</a> · <a href="benchmark.json">Замеры загрузки</a> · <a href="TEST_REPORT.md">Матрица версий и тестов</a> · <a href="../LIMITATIONS.md">Ограничения</a></p>
+      <details>
+        <summary lang="en">English overview</summary>
+        <p lang="en">A WordPress plugin for an office supplier using native WooCommerce products and orders. Preview catalog changes, process updates in batches, enforce contract prices and request a quote. Two local stores demonstrate backup and restore on synthetic data. No production integrations or live payments. <a href="../README.en.md">English setup instructions</a>.</p>
+      </details>
+    </section>
+  </main>
+  <footer><span>WebCommerce Kit 1.0.0</span><a href="../ARCHITECTURE.md">Архитектура</a><a href="../README.md">Документация</a><a href="../LICENSE">GPL-3.0-or-later</a></footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "before": {
+    "products": 200,
+    "variations": 30,
+    "orders": 2,
+    "media": 4
+  },
+  "after": {
+    "products": 200,
+    "variations": 30,
+    "orders": 2,
+    "media": 4
+  },
+  "counts_match": true,
+  "media_digests_match": true,
+  "old_url_in_sample": false,
+  "serialized_urls_replaced": true,
+  "new_origin": true
+}

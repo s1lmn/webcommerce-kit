@@ -1,0 +1,112 @@
+:root{--ink:#172844;--blue:#173d8c;--hot:#b93b15;--line:#d3d8df;--sub:#526077;--cream:#faf4e8}
+body,button,input,textarea,select{font-family:Arial,"Liberation Sans",system-ui,sans-serif;color:var(--ink)}
+body{background:white;font-size:16px;line-height:1.5}
+body .col-full{max-width:1120px;margin:0 auto;padding:0 28px}
+body .content-area,body .site-main{width:100%;float:none;margin:0}
+body .site-header{background:white;border-bottom:1px solid var(--line);padding:0;margin:0 0 20px}
+body .site-header .col-full:after,body .site-header .col-full:before,body .storefront-primary-navigation{display:none}
+body .nord-mast{display:flex;align-items:center;gap:30px;padding:17px 0;background:var(--blue);box-shadow:0 0 0 100vmax var(--blue);clip-path:inset(0 -100vmax)}
+body .nord-mast a{display:flex;align-items:center;gap:7px;color:white;font-size:15px;text-decoration:none;white-space:nowrap}
+body .nord-mast a:hover,body .nord-mast a:focus{color:#ffedc6;text-decoration:underline}
+body .nord-mast .nord-mark{font-size:24px;font-weight:700;letter-spacing:-.6px;gap:10px}
+body .nord-mark svg{color:#ffc481}
+body .nord-qty{font-size:14px;color:#ffda9b;font-weight:bold}
+.nord-mast form{display:flex;flex:1;min-width:170px;margin:0 10px}
+body .nord-mast input[type=search]{min-width:0;flex:1;height:42px;background:#fff;color:var(--ink);box-shadow:none;padding:9px 14px;border-radius:3px 0 0 3px;font-size:15px;border:0}
+body .nord-mast button{height:42px;padding:0 21px;background:#ffb368;border-radius:0 3px 3px 0;color:#253250;font-size:15px;font-weight:700}
+body .nord-mast button:hover{background:#ffce97}
+body .nord-nav{display:flex;align-items:center;gap:30px}
+body .nord-nav a{padding:13px 0 11px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;border-bottom:3px solid transparent}
+body .nord-nav a:first-child,body .nord-nav a:hover,body .nord-nav a:focus{border-bottom-color:var(--hot);color:var(--hot)}
+body .nord-nav span{margin-left:auto;color:var(--sub);font-size:13px}
+body .nord-hero{margin:24px 0 21px}
+body .nord-hero h1{font-size:32px;line-height:1.22;letter-spacing:-.8px;margin:0 0 3px}
+body .nord-hero p{color:var(--sub);margin:0;font-size:15px}
+body.home .storefront-breadcrumb{display:none}
+body.home .site-main .hentry{margin:0;padding:0}
+body .storefront-breadcrumb{margin-bottom:10px}
+body h1,body h2,body h3,body h4,body .woocommerce-loop-product__title{color:var(--ink);font-weight:700;letter-spacing:-.5px}
+body ul.products li.product{text-align:left;margin-bottom:24px;font-size:15px}
+body ul.products li.product img{width:100%;height:214px;object-fit:contain;border-radius:2px;margin:0 0 12px}
+body ul.products li.product img[src*="nord-monitor"]{background:#e8edef}
+body ul.products li.product img[src*="nord-lamp"]{background:#f5e9d5}
+body ul.products li.product img[src*="nord-chair"]{background:#e6eddc}
+body .nord-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:5px;color:var(--sub);font-size:13px}
+.nord-meta span:first-child,.nord-quick td:first-child{font-family:Consolas,"Liberation Mono",monospace;font-size:13px;letter-spacing:.1px}
+body .nord-meta span+span,.nord-quick td:nth-child(3){color:#106541}
+body ul.products li.product .woocommerce-loop-product__title{font-weight:700;font-size:20px;letter-spacing:-.3px;line-height:1.3;margin:0 0 9px}
+body ul.products li.product a:hover .woocommerce-loop-product__title{color:var(--blue);text-decoration:underline}
+body ul.products li.product .price{display:inline-block;margin:0 12px 12px 0;font-size:20px;color:var(--ink);font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+body .nord-min{font-size:14px;color:var(--sub);white-space:nowrap}
+body .site-main .button,body .site-main button.button,body .woocommerce a.button.alt{background:var(--blue);color:#fff;min-height:42px;border-radius:3px;padding:10px 18px;font-size:15px;line-height:1.4;font-weight:600}
+body .site-main .single_add_to_cart_button.button,body .site-main .wck-quote .button{background:var(--hot)}
+body .site-main .button:hover,body .site-main .button:focus,body .site-main button.button:hover{color:#fff;background:#0a265a}
+body .site-main .button:focus-visible,body a:focus-visible,body button:focus-visible,body input:focus-visible{outline:3px solid #e88012;outline-offset:3px}
+body .site-main .entry-content p:empty{display:none}
+body .nord-quick header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0}
+body .nord-quick header h2{margin:0;font-size:25px}
+body .nord-quick a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+body .nord-quick a:hover{color:var(--hot)}
+body .nord-quick table{border-collapse:collapse;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+body .nord-quick table th,body .nord-quick table td{padding:8px 14px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);background:#fff}
+body .nord-quick tr:hover :is(td,th){background:#f7f8fb}
+body .nord-quick table thead th{font-size:14px;background:var(--cream);border-top:2px solid #ab8869}
+body .nord-quick tr :nth-child(4){text-align:right;font-weight:700}
+body .nord-quick tr :nth-child(5){width:213px;padding-left:24px}
+body .nord-quick form{display:flex;gap:9px;margin:0;align-items:center}
+body .nord-quick input{width:65px;background:white;border:1px solid #9ba6b3;border-radius:2px;font-size:15px;padding:6px 8px;box-shadow:none}
+body .nord-quick button{width:104px;background:white;color:var(--blue);border:1px solid var(--blue);padding:7px 6px;border-radius:2px;font-weight:600;font-size:14px;line-height:1.5}
+body .nord-quick button:hover{background:var(--blue);color:#fff}
+body.single-product .images img{border-radius:2px}
+body.single-product .product_title{font-size:33px;margin-bottom:9px}
+body div.product p.price{font-weight:700;font-size:29px;margin:10px 0}
+body .wck-contract{padding:10px 14px;color:#6d2f13;background:var(--cream);border-left:4px solid var(--hot);font-size:16px;font-weight:700}
+body .wck-quote{background:var(--cream);border:1px solid #e2d0b1;padding:16px;margin:10px 0}
+body .wck-quote p{font-size:14px;margin:8px 0 0}
+body .site-footer{margin-top:32px;padding:26px 0;background:#f7f6f2;color:var(--sub);font-size:14px}
+body .entry-header{padding:0}
+body .storefront-full-width-content .woocommerce-products-header{padding-bottom:24px}
+body .woocommerce-message,body .woocommerce-info{background:#105b48;color:white}
+body .woocommerce-error{background:#933b24;color:white}
+@media(max-width:880px){
+ body .col-full{padding:0 18px}
+ body .nord-nav,body .nord-mast{gap:16px}
+ .nord-mast form{margin:0}
+ body .nord-nav span{display:none}
+ body .nord-quick table td,body .nord-quick table th{padding:8px}
+}
+@media(max-width:767px){
+ body .site-header{margin-bottom:14px}
+ body .nord-mast{flex-wrap:wrap;gap:12px 14px;padding:13px 0}
+ body .nord-mast a{font-size:14px;gap:4px}
+ body .nord-mast .nord-mark{margin-right:auto;font-size:19px;gap:6px}
+ body .nord-mast .nord-mark svg{height:25px;width:25px}
+ body .nord-mast a:not(.nord-mark) svg{display:none}
+ body .nord-mast form{order:4;flex:0 0 100%}
+ body .nord-mast input[type=search]{padding-left:10px;font-size:16px}
+ body .nord-mast button{padding:0 15px}
+ body .nord-nav{justify-content:space-between;gap:10px}
+ body .nord-nav a{font-size:14px;padding:12px 0 8px}
+ body .nord-hero{margin:18px 0}
+ body .nord-hero h1{font-size:25px}
+ body .nord-hero p{font-size:14px}
+ body ul.products li.product{width:100%;float:none}
+ body ul.products li.product img{height:195px}
+ body .nord-quick header h2{font-size:21px}
+ body .nord-quick header a{font-size:14px}
+ body .nord-quick table,body .nord-quick tbody{display:block}
+ body .nord-quick table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ body .nord-quick tbody tr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;border-top:1px solid var(--line);padding:14px 0}
+ body .nord-quick table tbody tr :is(td,th){border:0;padding:0;width:auto}
+ body .nord-quick tbody tr :first-child{grid-column:1;grid-row:1}
+ body .nord-quick tbody tr :nth-child(2){grid-column:1 / 3;grid-row:2}
+ body .nord-quick tbody tr :nth-child(3){grid-column:2;grid-row:1;text-align:right;font-size:13px}
+ body .nord-quick tbody tr :nth-child(4){grid-column:1;grid-row:3;text-align:left}
+ body .nord-quick tbody tr :nth-child(5){grid-column:2;grid-row:3}
+ body .nord-quick form input,body .nord-quick form button,body .site-main .button{min-height:44px}
+ body .storefront-breadcrumb{padding:0;margin-bottom:15px}
+ body .woocommerce-breadcrumb{font-size:13px}
+ body.single-product .product_title{font-size:26px}
+ body.single-product div.product .woocommerce-product-gallery{margin-bottom:14px}
+ body h1.entry-title{font-size:28px}
+}

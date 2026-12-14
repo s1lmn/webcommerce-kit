@@ -1,0 +1,196 @@
+openapi: 3.1.0
+info:
+  title: WebCommerce Kit
+  version: 1.0.0
+  description: >
+    Single WooCommerce store. WordPress session cookie (name varies by site)
+    and wp_create_nonce('wp_rest') for browser requests. Signed webhook delivery
+    is separate; never place secrets in the URL. All timestamps are UTC.
+servers:
+  - url: http://127.0.0.1:8505/wp-json/webcommerce/v1
+security:
+  - WordPressSession: []
+    WordPressNonce: []
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: Readiness flags, requires wck_view
+      responses:
+        '200':
+          description: No database, hostname, customer or credential values
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ready, queue, version]
+                properties:
+                  ready: {type: boolean}
+                  queue: {type: boolean}
+                  version: {type: string}
+        default: {$ref: '#/components/responses/Error'}
+  /imports/preview:
+    post:
+      operationId: previewFeed
+      summary: Validate feed and stage job (wck_manage). No catalog changes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [format, content]
+              properties:
+                format: {type: string, enum: [csv, xml, yml]}
+                content:
+                  type: string
+                  description: UTF-8; decoded feed max 2097152 bytes, raw JSON max 2162688 bytes.
+                mapping:
+                  type: object
+                  description: Canonical field to source column.
+                  propertyNames: {enum: [sku, name, price, stock, category, type, parent, option]}
+                  additionalProperties: {type: string, maxLength: 64}
+            example:
+              format: csv
+              mapping: {sku: артикул}
+              content: "артикул,name,price,stock,category\nNORD-001,Монитор Полюс 01,12800,18,Мониторы\n"
+      responses:
+        '201':
+          description: New staged job and up to 15 representative rows, errors first
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job: {$ref: '#/components/schemas/Job'}
+                  sample:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        line_no: {type: string}
+                        sku: {type: string}
+                        status: {type: string}
+                        reason: {type: string}
+                        payload:
+                          description: Validated product or empty list for invalid data.
+                          type: [object, array]
+        default: {$ref: '#/components/responses/Error'}
+  /imports:
+    post:
+      operationId: controlImport
+      summary: Control own staged job (wck_manage); wck_config can manage all jobs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: {type: integer, minimum: 1}
+                command: {type: string, enum: [start, pause, cancel, erase], default: start}
+            example: {id: 2, command: start}
+      responses:
+        '202':
+          description: Accepted; erase returns an empty array. Poll GET for outcome.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - {$ref: '#/components/schemas/Job'}
+                  - {type: array, maxItems: 0}
+        default: {$ref: '#/components/responses/Error'}
+  /imports/{id}:
+    get:
+      operationId: importStatus
+      summary: Check job state (wck_view). Does not return owner ID or checksum.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: {type: integer, minimum: 1}
+      responses:
+        '200':
+          description: Last completed batch and row totals
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Job'}
+        default: {$ref: '#/components/responses/Error'}
+  /events:
+    post:
+      operationId: receiveWebhook
+      summary: Verify WooCommerce HMAC, deduplicate a delivery, record product ID only
+      security:
+        - WooSignature: []
+      parameters:
+        - in: header
+          name: X-WC-Webhook-Topic
+          required: true
+          schema: {type: string, enum: [product.updated, action.wc_wck_catalog]}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              anyOf:
+                - type: object
+                  required: [id]
+                  properties:
+                    id: {type: integer, minimum: 1}
+                - type: object
+                  required: [arg]
+                  properties:
+                    action: {const: wc_wck_catalog}
+                    arg:
+                      type: object
+                      required: [product_id]
+                      properties:
+                        product_id: {type: integer, minimum: 1}
+                        event_id: {type: integer, minimum: 1}
+      responses:
+        '202': {description: Verified and recorded}
+        '200': {description: Exact duplicate body; no second entry}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    WordPressSession:
+      type: apiKey
+      in: cookie
+      name: wordpress_logged_in_SITEHASH
+      description: Use the actual cookie name issued by this WordPress site.
+    WordPressNonce:
+      type: apiKey
+      in: header
+      name: X-WP-Nonce
+    WooSignature:
+      type: apiKey
+      in: header
+      name: X-WC-Webhook-Signature
+      description: Standard base64(HMAC-SHA256(raw_body, shared_secret)), max body 65536 bytes.
+  schemas:
+    Job:
+      type: object
+      required: [id, status, total, done, failed, attempt]
+      properties:
+        id: {type: integer}
+        owner_id: {type: integer}
+        profile_id: {type: string}
+        created_at: {type: string}
+        checksum: {type: string}
+        status: {type: string, enum: [preview, running, paused, cancelled, done, partial]}
+        total: {type: integer}
+        done: {type: integer}
+        failed: {type: integer}
+        attempt: {type: integer}
+  responses:
+    Error:
+      description: 401/403 access; 413 size; 422 invalid state or input; 429 throttled; 500 processing failed
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code: {type: string}
+              message: {type: string}
+              data: {type: object}

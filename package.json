@@ -1,0 +1,11 @@
+{
+  "name": "webcommerce-kit-acceptance",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "playwright test",
+    "benchmark": "node tests/benchmark.mjs"
+  },
+  "devDependencies": {"@playwright/test": "1.56.1"}
+}

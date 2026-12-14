@@ -1,0 +1,57 @@
+name: WordPress acceptance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mysqli, mbstring, simplexml, xmlwriter, gd, curl, zip
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Lint, unit tests and ZIP integrity
+        run: |
+          composer validate --strict --no-check-publish
+          composer install --no-interaction --prefer-dist
+          composer lint
+          composer standards
+          composer test
+          for script in scripts/*.sh; do bash -n "$script"; done
+          node --check webcommerce-kit/assets/admin.js
+          python3 scripts/fixtures.py
+          git diff --exit-code -- demo/feeds
+          sha256sum --check dist/webcommerce-kit.zip.sha256
+          python3 scripts/verify-zip.py
+          python3 scripts/build.py
+          python3 scripts/verify-zip.py
+          npm ci
+          npx playwright install --with-deps chromium --only-shell
+      - name: Start both isolated demo sites
+        run: scripts/demo.sh up
+      - name: WordPress upload, integration, storefront and cold benchmark
+        run: |
+          export WCK_URL=http://127.0.0.1:8506 DEMO_USER=wck-admin
+          export DEMO_PASS="$(sed -n 's/^DEMO_PASS=//p' .demo/local.env)"
+          node tests/upload.mjs
+          scripts/demo.sh check
+      - name: Backup and restore into B
+        run: |
+          scripts/demo.sh backup
+          scripts/demo.sh restore --replace-demo-b
+          curl -fsS http://127.0.0.1:8506/ > test-results/clone.html
+          grep -q nord-hero test-results/clone.html
+      - name: Tear down disposable integration lab
+        if: always()
+        run: scripts/demo.sh reset --delete-demo-volumes
