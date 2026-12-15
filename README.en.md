@@ -1,6 +1,6 @@
 # WebCommerce Kit · B2B catalog and quotes on WooCommerce
 
-**[Open the public demo](https://egor-ivanov-demo-lab.s1lm3n.chatgpt.site/webcommerce-kit/index.html)** · Synthetic data, browser-local reset, no connection to production systems.
+**[Interactive demo files](public-demo/).** Serve `public-demo/` locally or copy it to your static website. Uses synthetic data and resets on reload.
 
 **A store manager previews a supplier feed. A stock change lands before the import runs.** The plugin checks each row again at processing time, skips stale entries and exports their reasons. Unaffected SKUs continue. This is an optimistic guard, not a transaction across third-party writers.
 
