@@ -38,6 +38,8 @@ jobs:
           python3 scripts/verify-zip.py
           npm ci
           npx playwright install --with-deps chromium --only-shell
+      - name: Browser-only import and B2B model
+        run: node tests/public-demo.mjs
       - name: Start both isolated demo sites
         run: scripts/demo.sh up
       - name: WordPress upload, integration, storefront and cold benchmark

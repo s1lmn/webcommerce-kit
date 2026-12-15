@@ -1,10 +1,18 @@
 # WebCommerce Kit · B2B catalog and quotes on WooCommerce
 
+**[Open the public demo](https://egor-ivanov-demo-lab.s1lm3n.chatgpt.site/webcommerce-kit/index.html)** · Synthetic data, browser-local reset, no connection to production systems.
+
 **A store manager previews a supplier feed. A stock change lands before the import runs.** The plugin checks each row again at processing time, skips stale entries and exports their reasons. Unaffected SKUs continue. This is an optimistic guard, not a transaction across third-party writers.
+
+**[Try the browser-only store](public-demo/)** · [Feed preview](docs/screenshots/interactive.png) · [Mobile quote](docs/screenshots/interactive-mobile.png) · [Website materials](docs/portfolio.md)
+
+Open `public-demo/index.html` in the downloaded repo and switch to EN. Preview the feed, sell a monitor and apply the prices. The stale row is skipped: 20 remain in stock, not 21. Correct the source file, then compare retail and two contract tiers. No data leaves this tab. The model and the real WordPress plugin are separate.
 
 [Download the plugin ZIP](https://github.com/s1lmn/webcommerce-kit/raw/refs/heads/main/dist/webcommerce-kit.zip) · [71-second demo](https://github.com/s1lmn/webcommerce-kit/raw/refs/heads/main/docs/demo.mp4) · [Stale price caught](docs/screenshots/06-stale-preview.png) · [Measured results](docs/TEST_REPORT.md) · [OpenAPI](openapi.yaml) · [Russian README](README.md)
 
 Start at 00:25 in the demo: a buyer requests three monitors at a contract rate of ₽10,400 each. The server verifies the subtotal of ₽31,200 and deduplicates the request. This is a quote, not revenue. The new [two-feed browser test](tests/e2e/admin.spec.mjs) and [stock-change integration test](tests/integration/acceptance.php) cover the race separately. [Two local sites](docs/restore.json) also demonstrate a restore with matching counts and media hashes.
+
+**Version 1.1.1:** 22 unit tests, 42 in-WordPress checks and 9 browser journeys. A [dedicated test](tests/integration/loopback.php) sent a real WooCommerce-signed payload to the local HTTP endpoint: 202 accepted, 200 on replay and 401 for a bad signature. One incoming record. [Page transfer](docs/benchmark-1.1.1.json) fell by 33.1%, but median load time increased from 850 to 894 ms on this run. No speed gain is claimed.
 
 For a similar shop, the smallest useful pilot is a redacted feed sample and one contract-pricing rule on a staging copy. Verify a changed SKU, a stale row, a repeat quote and a restore before adapting the store's actual theme, ERP or shipping rules.
 

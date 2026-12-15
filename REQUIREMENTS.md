@@ -33,3 +33,7 @@
 - [Архитектура и ADR](ARCHITECTURE.md), [модель угроз и права](SECURITY.md), [схема данных и ограничения ввода](docs/FEEDS.md), [условия подключения и лицензии](docs/DEPENDENCIES.md).
 - [Подготовка стенда](RUNBOOK.md), [конфигурация Compose](compose.yaml), [нативная проверка Linux](scripts/native.sh), [CI](.github/workflows/check.yml). В CI шаги запускают локальный магазин, а не платный API.
 - [Сценарий и материалы](DEMO.md), [страница проекта](docs/index.html), [английское описание](README.en.md). [P1 и известные границы](LIMITATIONS.md) не включены в оценку выполненного P0.
+
+## Дополнение 1.1.1
+
+WK-04: повтор одного ключа для другой позиции отклоняется. [WordPress-проверки](tests/integration/acceptance.php) и [подписанное сообщение через локальный HTTP](tests/integration/loopback.php). Публичная демонстрация — [модель](public-demo/) и [Playwright](tests/public-demo.mjs). Это не открытый доступ к админке.

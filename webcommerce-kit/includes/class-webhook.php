@@ -78,9 +78,12 @@ final class Webhook extends \WC_Webhook {
 			throw new \RuntimeException( 'busy' );
 		}
 		try {
-			$found = $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM %i WHERE dedupe=%s', Store::table( 'event_log' ), $key ) );
+			$found = $wpdb->get_row( $wpdb->prepare( 'SELECT id, magnitude FROM %i WHERE dedupe=%s', Store::table( 'event_log' ), $key ) );
 			if ( $found ) {
-				return (int) $found;
+				if ( (int) $found->magnitude !== $product_id ) {
+					throw new \InvalidArgumentException( 'event_product_conflict' );
+				}
+				return (int) $found->id;
 			}
 			$id = Store::event( 'outgoing', 'queued', $product_id, $key );
 			if ( ! as_schedule_single_action( time(), 'wck_dispatch', array( $id, 0 ), 'wck' ) ) {

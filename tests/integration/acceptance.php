@@ -106,6 +106,14 @@ $verify( 200 === rest_do_request( new WP_REST_Request( 'GET', '/webcommerce/v1/h
 $event_key = wp_generate_uuid4();
 $event_id = WCK\Webhook::enqueue_product( 'NORD-001', $event_key );
 $verify( $event_id === WCK\Webhook::enqueue_product( 'NORD-001', $event_key ), 'duplicate outbound request suppressed' );
+$conflict = false;
+try {
+	WCK\Webhook::enqueue_product( 'NORD-002', $event_key );
+} catch ( InvalidArgumentException $exception ) {
+	$conflict = 'event_product_conflict' === $exception->getMessage();
+}
+$verify( $conflict && $event_id === WCK\Webhook::enqueue_product( 'NORD-001', $event_key ), 'request key cannot silently change product' );
+
 global $wpdb;
 $log = WCK\Store::table( 'event_log' );
 $state = static function ( $id ) use ( $wpdb, $log ) {

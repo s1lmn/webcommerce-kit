@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: WebCommerce Kit
-  version: 1.1.0
+  version: 1.1.1
   description: >
     Single WooCommerce store. WordPress session cookie (name varies by site)
     and wp_create_nonce('wp_rest') for browser requests. Signed webhook delivery

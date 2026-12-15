@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WebCommerce Kit
  * Description: Каталог, оптовые предложения, обмен с поставщиками и диагностика WooCommerce.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 7.0
  * Requires PHP: 8.2
  * Requires Plugins: woocommerce
@@ -18,7 +18,7 @@ namespace WCK;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION   = '1.1.0';
+const VERSION   = '1.1.1';
 const FILE_PATH = __FILE__;
 
 require_once __DIR__ . '/includes/class-store.php';

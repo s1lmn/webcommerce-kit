@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-15T11:06:21.960Z",
+  "browser": "131.0.6778.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_count": 9,
+  "ram_mib": 9967,
+  "before": {
+    "data": [
+      {
+        "load_ms": 1122,
+        "page_bytes": 708599,
+        "html_bytes": 56662,
+        "image_bytes": 243124,
+        "file": "nord-monitor.jpg",
+        "responsive": false
+      },
+      {
+        "load_ms": 801,
+        "page_bytes": 708599,
+        "html_bytes": 56662,
+        "image_bytes": 243124,
+        "file": "nord-monitor.jpg",
+        "responsive": false
+      },
+      {
+        "load_ms": 1099,
+        "page_bytes": 708599,
+        "html_bytes": 56662,
+        "image_bytes": 243124,
+        "file": "nord-monitor.jpg",
+        "responsive": false
+      },
+      {
+        "load_ms": 850,
+        "page_bytes": 708599,
+        "html_bytes": 56662,
+        "image_bytes": 243124,
+        "file": "nord-monitor.jpg",
+        "responsive": false
+      },
+      {
+        "load_ms": 845,
+        "page_bytes": 708599,
+        "html_bytes": 56662,
+        "image_bytes": 243124,
+        "file": "nord-monitor.jpg",
+        "responsive": false
+      }
+    ],
+    "medians": {
+      "load_ms": 850,
+      "page_bytes": 708599,
+      "html_bytes": 56662,
+      "image_bytes": 243124
+    }
+  },
+  "after": {
+    "data": [
+      {
+        "load_ms": 949,
+        "page_bytes": 474299,
+        "html_bytes": 57460,
+        "image_bytes": 8026,
+        "file": "nord-monitor-300x300.jpg",
+        "responsive": true
+      },
+      {
+        "load_ms": 843,
+        "page_bytes": 474299,
+        "html_bytes": 57460,
+        "image_bytes": 8026,
+        "file": "nord-monitor-300x300.jpg",
+        "responsive": true
+      },
+      {
+        "load_ms": 826,
+        "page_bytes": 474299,
+        "html_bytes": 57460,
+        "image_bytes": 8026,
+        "file": "nord-monitor-300x300.jpg",
+        "responsive": true
+      },
+      {
+        "load_ms": 894,
+        "page_bytes": 474299,
+        "html_bytes": 57460,
+        "image_bytes": 8026,
+        "file": "nord-monitor-300x300.jpg",
+        "responsive": true
+      },
+      {
+        "load_ms": 913,
+        "page_bytes": 474299,
+        "html_bytes": 57460,
+        "image_bytes": 8026,
+        "file": "nord-monitor-300x300.jpg",
+        "responsive": true
+      }
+    ],
+    "medians": {
+      "load_ms": 894,
+      "page_bytes": 474299,
+      "html_bytes": 57460,
+      "image_bytes": 8026
+    }
+  }
+}

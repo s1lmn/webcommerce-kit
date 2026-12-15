@@ -2,6 +2,7 @@
 set -euo pipefail
 [[ "$(wp --path="$WP" config get WCK_DEMO)" == true && "$(wp --path="$WP" config get DB_NAME)" == wck_a ]] || exit 1
 wp --path="$WP" eval-file "$WCK_ROOT/tests/integration/acceptance.php" --user="$DEMO_USER"
+wp --path="$WP" eval-file "$WCK_ROOT/tests/integration/loopback.php" --user="$DEMO_USER"
 before="$(wp --path="$WP" eval-file "$WCK_ROOT/scripts/inventory.php")"
 wp --path="$WP" plugin deactivate webcommerce-kit
 after="$(wp --path="$WP" eval-file "$WCK_ROOT/scripts/inventory.php")"

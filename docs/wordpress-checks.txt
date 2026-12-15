@@ -1,0 +1,50 @@
+15 Dec 2026 · Native test lab · Synthetic catalog only
+OK (22 tests, 28 assertions)
+PASS WordPress-admin ZIP upload, activation, initial dashboard
+PASS versioned tables
+PASS HPOS enabled
+PASS 200 unique products + 30 variations
+PASS 20 synthetic accounts
+PASS 3 populated categories
+PASS 3 generated product images
+PASS unpaid sample order via WC API
+PASS repeat feed has no SKU or variation conflicts
+PASS same catalog can be reapplied without duplicates
+PASS preview leaves live catalog unchanged
+PASS only 20 retail prices updated
+PASS duplicate start is inert
+PASS repeat price feed idempotent
+PASS preview surfaces source price and stock, not internal digests
+PASS two stale rows skipped, unrelated SKU completed
+PASS error CSV retains both stale preview reasons
+PASS new price and intervening stock decrement preserved
+PASS freshly reviewed fixture reapplies all three SKUs
+PASS missing SKU and variant conflicts retained in error export
+PASS real xml import
+PASS real yml import
+PASS csv selection exports valid rows
+PASS yml selection exports valid rows
+PASS late worker respects cancellation
+PASS remote feed disabled in demo
+PASS server pricing: buyer-01
+PASS server pricing: buyer-11
+PASS server pricing: guest
+PASS no anonymous access to health
+PASS reject bad webhook signature
+PASS authorized health
+PASS duplicate outbound request suppressed
+PASS request key cannot silently change product
+PASS native WC webhook delivered through in-process REST transport
+PASS signed duplicate body suppressed
+PASS 429 respects Retry-After with bounded retry
+PASS ambiguous remote result held for reconciliation
+PASS audit detects oversized image and integration faults
+PASS no change without dry run
+PASS dry run has no display side effects
+PASS display rule applied; identical original SHA-256
+PASS rules reversible
+Success: 42 local integration checks.
+PASS WC signed body over loopback HTTP: 202 accepted, 200 replay, 401 bad signature; one incoming event
+PASS retail catalog served without WebCommerce Kit
+PASS deactivation, inventory unchanged and activation restored
+PASS restored shop serves the native WooCommerce homepage

@@ -300,6 +300,8 @@ final class Admin {
 		if ( $notice ) {
 			if ( in_array( $notice, array( 'preview', 'ok' ), true ) ) {
 				echo '<p role="status" class="wck-notice">' . esc_html( 'preview' === $notice ? text( 'Предпросмотр готов. Изменения ещё не применены.', 'Preview ready. No changes applied.' ) : text( 'Действие выполнено.', 'Action complete.' ) ) . '</p>';
+			} elseif ( 'event_product_conflict' === $notice ) {
+				echo '<p role="alert" class="wck-notice error">' . esc_html( text( 'Этот запрос уже обработан для другого товара. Проверьте журнал и отправьте новый запрос.', 'This request was already used for a different product. Check the log and submit a fresh request.' ) ) . '</p>';
 			} else {
 				echo '<p role="alert" class="wck-notice error">' . esc_html( text( 'Не удалось выполнить действие. Проверьте данные: ', 'Request rejected. Check input: ' ) . $notice ) . '</p>';
 			}
